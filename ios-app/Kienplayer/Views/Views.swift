@@ -2811,6 +2811,11 @@ struct PlayerContainerView: View {
                 }
             }
 
+            if showControls && isMovie && !isWebStream {
+                movieCenterControls
+                    .zIndex(1)
+            }
+
             if showServerPicker {
                 serverPickerOverlay
                     .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -2992,7 +2997,9 @@ struct PlayerContainerView: View {
 
             Spacer()
 
-            centerControls
+            if !isMovie {
+                centerControls
+            }
 
             Spacer()
 
@@ -3014,6 +3021,17 @@ struct PlayerContainerView: View {
                 centerButton(icon: "goforward.10", label: "Tua tới 10 giây") { playback.seek(by: 10) }
             }
         }
+    }
+
+    /// Movie controls are centered against the full video canvas. The rest of
+    /// the overlay respects safe areas for its header and transport controls.
+    private var movieCenterControls: some View {
+        GeometryReader { geometry in
+            centerControls
+                .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
+        }
+        .ignoresSafeArea()
+        .transition(.opacity)
     }
 
     private func centerButton(icon: String, label: String, action: @escaping () -> Void) -> some View {
