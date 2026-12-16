@@ -1,0 +1,11 @@
+.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.apk
+*.ipa
+*.jks
+*.keystore
+*.xcarchive/
+__pycache__/
