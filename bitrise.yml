@@ -21,7 +21,9 @@ workflows:
     title: KhoiAptv iOS 2.0.1 unsigned IPA (ESign)
     max_build_duration: 120
     steps:
-      - git-clone@8: {}
+      - git-clone@8:
+          inputs:
+            - repository_url: https://github.com/kuquan33333/khoiaptv.git
       - script@1:
           title: Check Xcode project and scheme
           inputs:
